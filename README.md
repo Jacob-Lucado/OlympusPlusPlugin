@@ -2,7 +2,7 @@
 
 The server side of [OlympusPlus](https://github.com/Jacob-Lucado/OlympusPlus) for PlusEMU. OlympusPlus is the Olympus interface ported to PlusEMU; this plugin adds what that interface needs from the emulator and PlusEMU does not have on its own.
 
-It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range), `IRoomEntryListener` and `IRoomChatListener`.
+It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range), `IRoomEntryListener`, `IRoomChatListener` and `IProgressListener` with the `accept_friend` and `purchase_photo` actions.
 
 ## Features
 
@@ -17,6 +17,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 - Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
 - Identity: nick icons, prefixes from the hotel's list or made by the player, the order they show in, and infostand decoration. The whole room sees every change at once.
+- Battle Pass: seasons with a free and a premium reward track. Players earn XP from tasks, from each day they log in and from time online. Rewards are credits, duckets, any other currency, badges or furni, and the premium track needs Habbo Club. Staff edit seasons, rewards and tasks in the client. The first start adds an example season.
 
 More features follow.
 
@@ -52,6 +53,8 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.prefix.price.credits`, `olympus.prefix.price.points`, `olympus.prefix.price.points.type` | `0`, `500`, `0` | Price of a custom prefix. |
 | `olympus.prefix.font.price.credits`, `olympus.prefix.font.price.points`, `olympus.prefix.font.price.points.type` | `0`, `250`, `0` | Added to the price when the player picks a font. |
 | `olympus.prefix.blacklist` | `admin;staff;moderator;...` | Words a custom prefix can't contain, split by `;`. The word filter applies too. |
+| `battlepass.xp_per_login` | `50` | XP for each day a player logs in during the season. |
+| `battlepass.xp_per_hour` | `30` | XP for each hour online during the season. |
 | `olympus.badge_leaderboard.rarity.<tier>_max_owners` | rare 50, epic 10, legendary 3, mythical 2 | The most owners a badge can have and still count as that rarity. |
 
 ## Permissions
@@ -65,6 +68,9 @@ PlusEMU only knows its own permission keys, so each staff tool uses the closest 
 | Mention everyone online with `@everyone` | `command.alert` |
 | Mention every online friend with `@friends` | `command.roomalert` |
 | Edit the fortune wheel prizes | `fortune_wheel.manage` |
+| Edit Battle Pass seasons, rewards and tasks | `rewardtrack.manage` |
+
+While no role has `fortune_wheel.manage` or `rewardtrack.manage`, the plugin gives them on start to every role that has `housekeeping.roles.manage`.
 
 ## Packets
 

@@ -20,4 +20,7 @@ public static class OlympusPermissions
 
     /// <summary>Edit the fortune wheel prizes.</summary>
     public const string FortuneWheelManage = "fortune_wheel.manage";
+
+    /// <summary>Edit Battle Pass seasons, rewards and tasks.</summary>
+    public const string BattlePassManage = "rewardtrack.manage";
 }

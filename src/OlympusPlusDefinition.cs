@@ -27,5 +27,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<FortuneWheel.FortuneWheelService>();
         services.AddSingleton<Identity.IdentityService>();
         services.AddSingleton<Identity.IdentitySync>();
+        services.AddSingleton<BattlePass.BattlePassService>();
+        services.AddSingleton<Shared.StaffGrants>();
     }
 }
