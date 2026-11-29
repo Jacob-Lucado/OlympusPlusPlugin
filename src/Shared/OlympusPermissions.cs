@@ -8,4 +8,7 @@ public static class OlympusPermissions
 {
     /// <summary>Edit the hotel view landing page.</summary>
     public const string HotelViewEdit = "command.update_promotions";
+
+    /// <summary>See the emulator status panel.</summary>
+    public const string EmuStats = "command.stats";
 }

@@ -10,6 +10,10 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Room ambient: colour grading for a room, fixed or as a day cycle.
 - Builders Tool furni style: opacity, size, offset and tint, for one furni or the whole room.
 - Hotel view landing page: artwork, the viewer's avatar, five promo boxes, community goals with votes and rewards, and the Hall of Fame.
+- Rare values: the shop price of every furni sold alone for diamonds.
+- Badge leaderboard: total badges, achievement score and one board per badge rarity.
+- Friends' rooms: where your friends are right now, for the friends dock.
+- Emulator stats panel for staff.
 
 More features follow.
 
@@ -30,6 +34,9 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | Key in `server_settings` | Default | Use |
 | --- | --- | --- |
 | `olympus.hotel.timezone` | `America/New_York` | The time zone day cycles run on. |
+| `olympus.badge_leaderboard.cache_seconds` | `300` | How long the badge leaderboard is kept before it is built again. |
+| `olympus.badge_leaderboard.entries_per_board` | `100` | Players shown on each board. |
+| `olympus.badge_leaderboard.rarity.<tier>_max_owners` | rare 50, epic 10, legendary 3, mythical 2 | The most owners a badge can have and still count as that rarity. |
 
 ## Permissions
 
@@ -38,6 +45,7 @@ PlusEMU only knows its own permission keys, so each staff tool uses the closest 
 | Tool | Key |
 | --- | --- |
 | Edit the hotel view landing page | `command.update_promotions` |
+| See the emulator stats panel | `command.stats` |
 
 ## Packets
 
