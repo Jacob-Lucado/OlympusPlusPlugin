@@ -9,6 +9,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Room surface style: floor and wall opacity and tint, and the colour behind the room.
 - Room ambient: colour grading for a room, fixed or as a day cycle.
 - Builders Tool furni style: opacity, size, offset and tint, for one furni or the whole room.
+- Hotel view landing page: artwork, the viewer's avatar, five promo boxes, community goals with votes and rewards, and the Hall of Fame.
 
 More features follow.
 
@@ -29,6 +30,14 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | Key in `server_settings` | Default | Use |
 | --- | --- | --- |
 | `olympus.hotel.timezone` | `America/New_York` | The time zone day cycles run on. |
+
+## Permissions
+
+PlusEMU only knows its own permission keys, so each staff tool uses the closest one:
+
+| Tool | Key |
+| --- | --- |
+| Edit the hotel view landing page | `command.update_promotions` |
 
 ## Packets
 

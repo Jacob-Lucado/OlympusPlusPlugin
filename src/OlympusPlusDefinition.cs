@@ -18,5 +18,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Rooms.RoomSurfaceStyleStore>();
         services.AddSingleton<Rooms.RoomAmbientStore>();
         services.AddSingleton<Rooms.FurniStyleStore>();
+        services.AddSingleton<Shared.Rewards>();
+        services.AddSingleton<HotelView.HotelViewLanding>();
     }
 }
