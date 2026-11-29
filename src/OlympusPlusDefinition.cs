@@ -1,0 +1,22 @@
+using Microsoft.Extensions.DependencyInjection;
+using OlympusPlus.Database;
+using Plus.Plugins;
+
+namespace OlympusPlus;
+
+public sealed class OlympusPlusDefinition : IPluginDefinition
+{
+    public string Name => "OlympusPlus";
+    public string Author => "Jacob Lucado";
+    public Version Version => new(0, 1, 0);
+    public Type PluginClass => typeof(OlympusPlusPlugin);
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddSingleton<OlympusSchema>();
+        services.AddSingleton<HotelClock>();
+        services.AddSingleton<Rooms.RoomSurfaceStyleStore>();
+        services.AddSingleton<Rooms.RoomAmbientStore>();
+        services.AddSingleton<Rooms.FurniStyleStore>();
+    }
+}

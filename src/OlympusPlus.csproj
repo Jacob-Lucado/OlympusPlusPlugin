@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>OlympusPlus</AssemblyName>
+		<RootNamespace>OlympusPlus</RootNamespace>
+		<Version>0.1.0</Version>
+		<!-- The PlusEMU checkout to build against. -->
+		<PlusEmuDir Condition="'$(PlusEmuDir)' == ''">$(MSBuildThisFileDirectory)../../EMU</PlusEmuDir>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- The emulator loads its own copy; the plugin folder must not carry one. -->
+		<ProjectReference Include="$(PlusEmuDir)/Plus Emulator.csproj" Private="false" />
+	</ItemGroup>
+
+	<!-- bin/<configuration>/plugin/OlympusPlus is the folder to copy into the emulator's plugins folder. -->
+	<Target Name="CollectPlugin" AfterTargets="Build">
+		<Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(MSBuildThisFileDirectory)bin/$(Configuration)/plugin/OlympusPlus" SkipUnchangedFiles="true" />
+	</Target>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="OlympusPlus.Tests" />
+	</ItemGroup>
+</Project>

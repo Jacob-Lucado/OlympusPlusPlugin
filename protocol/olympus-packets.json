@@ -1,0 +1,1007 @@
+{
+  "_comment": "Packet ids shared by the OlympusPlus client and the OlympusPlusPlugin for PlusEMU. Ids only ever get added; an id is never reused for another packet.",
+  "clientToServer": [
+    {
+      "name": "RoomUnitBackgroundComposer",
+      "id": 12000,
+      "arcturusId": 1031
+    },
+    {
+      "name": "MakeMultipleOffersMessageComposer",
+      "id": 12001,
+      "arcturusId": 1551
+    },
+    {
+      "name": "BuildersClubQueryFurniCountMessageComposer",
+      "id": 12002,
+      "arcturusId": 2529
+    },
+    {
+      "name": "SendChatGifComposer",
+      "id": 12003,
+      "arcturusId": 4090
+    },
+    {
+      "name": "SaveVoiceMessageComposer",
+      "id": 12004,
+      "arcturusId": 4091
+    },
+    {
+      "name": "RequestMentionsComposer",
+      "id": 12005,
+      "arcturusId": 4803
+    },
+    {
+      "name": "MarkMentionsReadComposer",
+      "id": 12006,
+      "arcturusId": 4804
+    },
+    {
+      "name": "DeleteMentionComposer",
+      "id": 12007,
+      "arcturusId": 4805
+    },
+    {
+      "name": "RequestBattlePassComposer",
+      "id": 12008,
+      "arcturusId": 4820
+    },
+    {
+      "name": "ClaimBattlePassTierComposer",
+      "id": 12009,
+      "arcturusId": 4821
+    },
+    {
+      "name": "RequestBattlePassAdminComposer",
+      "id": 12010,
+      "arcturusId": 4823
+    },
+    {
+      "name": "SaveBattlePassSeasonComposer",
+      "id": 12011,
+      "arcturusId": 4824
+    },
+    {
+      "name": "SaveBattlePassTiersComposer",
+      "id": 12012,
+      "arcturusId": 4825
+    },
+    {
+      "name": "SaveBattlePassTasksComposer",
+      "id": 12013,
+      "arcturusId": 4826
+    },
+    {
+      "name": "BuildersToolStyleComposer",
+      "id": 12014,
+      "arcturusId": 4831
+    },
+    {
+      "name": "BuildersToolWalkTileComposer",
+      "id": 12015,
+      "arcturusId": 4832
+    },
+    {
+      "name": "BuildersToolRoomStyleComposer",
+      "id": 12016,
+      "arcturusId": 4833
+    },
+    {
+      "name": "BuildersToolRoomWalkTileComposer",
+      "id": 12017,
+      "arcturusId": 4834
+    },
+    {
+      "name": "SetRoomSurfaceStyleComposer",
+      "id": 12018,
+      "arcturusId": 4836
+    },
+    {
+      "name": "SetRoomAmbientComposer",
+      "id": 12019,
+      "arcturusId": 4838
+    },
+    {
+      "name": "GetGramFeedComposer",
+      "id": 12020,
+      "arcturusId": 4850
+    },
+    {
+      "name": "GramLikeComposer",
+      "id": 12021,
+      "arcturusId": 4852
+    },
+    {
+      "name": "GetGramCommentsComposer",
+      "id": 12022,
+      "arcturusId": 4854
+    },
+    {
+      "name": "GramCommentComposer",
+      "id": 12023,
+      "arcturusId": 4856
+    },
+    {
+      "name": "GramDeleteCommentComposer",
+      "id": 12024,
+      "arcturusId": 4857
+    },
+    {
+      "name": "GetGramPhotosComposer",
+      "id": 12025,
+      "arcturusId": 4858
+    },
+    {
+      "name": "GramPublishPhotoComposer",
+      "id": 12026,
+      "arcturusId": 4860
+    },
+    {
+      "name": "GramPublishTextComposer",
+      "id": 12027,
+      "arcturusId": 4861
+    },
+    {
+      "name": "GetGramProfileComposer",
+      "id": 12028,
+      "arcturusId": 4863
+    },
+    {
+      "name": "GramFollowComposer",
+      "id": 12029,
+      "arcturusId": 4865
+    },
+    {
+      "name": "DeleteMessengerMessageComposer",
+      "id": 12030,
+      "arcturusId": 4904
+    },
+    {
+      "name": "ClearMessengerConversationComposer",
+      "id": 12031,
+      "arcturusId": 4905
+    },
+    {
+      "name": "RequestFriendRoomsComposer",
+      "id": 12032,
+      "arcturusId": 4910
+    },
+    {
+      "name": "RequestPrefixesComposer",
+      "id": 12033,
+      "arcturusId": 7011
+    },
+    {
+      "name": "SetActivePrefixComposer",
+      "id": 12034,
+      "arcturusId": 7012
+    },
+    {
+      "name": "DeletePrefixComposer",
+      "id": 12035,
+      "arcturusId": 7013
+    },
+    {
+      "name": "PurchasePrefixComposer",
+      "id": 12036,
+      "arcturusId": 7014
+    },
+    {
+      "name": "RequestNickIconsComposer",
+      "id": 12037,
+      "arcturusId": 7015
+    },
+    {
+      "name": "PurchaseNickIconComposer",
+      "id": 12038,
+      "arcturusId": 7016
+    },
+    {
+      "name": "SetActiveNickIconComposer",
+      "id": 12039,
+      "arcturusId": 7017
+    },
+    {
+      "name": "PurchaseCatalogPrefixComposer",
+      "id": 12040,
+      "arcturusId": 7018
+    },
+    {
+      "name": "SetDisplayOrderComposer",
+      "id": 12041,
+      "arcturusId": 7019
+    },
+    {
+      "name": "YouTubeRoomPlayComposer",
+      "id": 12042,
+      "arcturusId": 8001
+    },
+    {
+      "name": "YouTubeRoomWatchingComposer",
+      "id": 12043,
+      "arcturusId": 8002
+    },
+    {
+      "name": "YouTubeRoomSettingsComposer",
+      "id": 12044,
+      "arcturusId": 8003
+    },
+    {
+      "name": "HousekeepingFindUserByNameComposer",
+      "id": 12045,
+      "arcturusId": 9100
+    },
+    {
+      "name": "HousekeepingFindUserByIdComposer",
+      "id": 12046,
+      "arcturusId": 9101
+    },
+    {
+      "name": "HousekeepingBanUserComposer",
+      "id": 12047,
+      "arcturusId": 9102
+    },
+    {
+      "name": "HousekeepingUnbanUserComposer",
+      "id": 12048,
+      "arcturusId": 9103
+    },
+    {
+      "name": "HousekeepingMuteUserComposer",
+      "id": 12049,
+      "arcturusId": 9104
+    },
+    {
+      "name": "HousekeepingKickUserComposer",
+      "id": 12050,
+      "arcturusId": 9105
+    },
+    {
+      "name": "HousekeepingForceDisconnectUserComposer",
+      "id": 12051,
+      "arcturusId": 9106
+    },
+    {
+      "name": "HousekeepingSetUserRankComposer",
+      "id": 12052,
+      "arcturusId": 9107
+    },
+    {
+      "name": "HousekeepingTradeLockUserComposer",
+      "id": 12053,
+      "arcturusId": 9108
+    },
+    {
+      "name": "HousekeepingResetUserPasswordComposer",
+      "id": 12054,
+      "arcturusId": 9109
+    },
+    {
+      "name": "HousekeepingFindRoomByIdComposer",
+      "id": 12055,
+      "arcturusId": 9110
+    },
+    {
+      "name": "HousekeepingSearchRoomsComposer",
+      "id": 12056,
+      "arcturusId": 9111
+    },
+    {
+      "name": "HousekeepingRoomStateComposer",
+      "id": 12057,
+      "arcturusId": 9112
+    },
+    {
+      "name": "HousekeepingMuteRoomComposer",
+      "id": 12058,
+      "arcturusId": 9113
+    },
+    {
+      "name": "HousekeepingKickAllFromRoomComposer",
+      "id": 12059,
+      "arcturusId": 9114
+    },
+    {
+      "name": "HousekeepingTransferRoomOwnershipComposer",
+      "id": 12060,
+      "arcturusId": 9115
+    },
+    {
+      "name": "HousekeepingDeleteRoomComposer",
+      "id": 12061,
+      "arcturusId": 9116
+    },
+    {
+      "name": "HousekeepingGiveCreditsComposer",
+      "id": 12062,
+      "arcturusId": 9117
+    },
+    {
+      "name": "HousekeepingGiveCurrencyComposer",
+      "id": 12063,
+      "arcturusId": 9118
+    },
+    {
+      "name": "HousekeepingGrantItemComposer",
+      "id": 12064,
+      "arcturusId": 9119
+    },
+    {
+      "name": "HousekeepingSetHcSubscriptionComposer",
+      "id": 12065,
+      "arcturusId": 9120
+    },
+    {
+      "name": "HousekeepingSendHotelAlertComposer",
+      "id": 12066,
+      "arcturusId": 9121
+    },
+    {
+      "name": "HousekeepingGetDashboardComposer",
+      "id": 12067,
+      "arcturusId": 9122
+    },
+    {
+      "name": "HousekeepingListActionLogComposer",
+      "id": 12068,
+      "arcturusId": 9123
+    },
+    {
+      "name": "RequestRareValuesComposer",
+      "id": 12069,
+      "arcturusId": 9300
+    },
+    {
+      "name": "WheelOpenComposer",
+      "id": 12070,
+      "arcturusId": 9301
+    },
+    {
+      "name": "WheelSpinComposer",
+      "id": 12071,
+      "arcturusId": 9302
+    },
+    {
+      "name": "WheelBuySpinComposer",
+      "id": 12072,
+      "arcturusId": 9303
+    },
+    {
+      "name": "WheelAdminGetPrizesComposer",
+      "id": 12073,
+      "arcturusId": 9304
+    },
+    {
+      "name": "WheelAdminSavePrizesComposer",
+      "id": 12074,
+      "arcturusId": 9305
+    },
+    {
+      "name": "SoundboardPlayComposer",
+      "id": 12075,
+      "arcturusId": 9306
+    },
+    {
+      "name": "SoundboardSetEnabledComposer",
+      "id": 12076,
+      "arcturusId": 9307
+    },
+    {
+      "name": "SoundboardRequestSettingsComposer",
+      "id": 12077,
+      "arcturusId": 9340
+    },
+    {
+      "name": "SoundboardSaveVolumeComposer",
+      "id": 12078,
+      "arcturusId": 9341
+    },
+    {
+      "name": "SoundboardCatalogRequestComposer",
+      "id": 12079,
+      "arcturusId": 9342
+    },
+    {
+      "name": "SoundboardCatalogUpsertComposer",
+      "id": 12080,
+      "arcturusId": 9343
+    },
+    {
+      "name": "SoundboardCatalogReorderComposer",
+      "id": 12081,
+      "arcturusId": 9344
+    },
+    {
+      "name": "GetBadgeLeaderboardComposer",
+      "id": 12082,
+      "arcturusId": 9370
+    },
+    {
+      "name": "BadgeAdminRequestComposer",
+      "id": 12083,
+      "arcturusId": 9380
+    },
+    {
+      "name": "BadgeAdminSetRarityComposer",
+      "id": 12084,
+      "arcturusId": 9381
+    },
+    {
+      "name": "BadgeAdminUploadComposer",
+      "id": 12085,
+      "arcturusId": 9382
+    },
+    {
+      "name": "HotelViewLandingRequestComposer",
+      "id": 12086,
+      "arcturusId": 9410
+    },
+    {
+      "name": "HotelViewLandingSaveComposer",
+      "id": 12087,
+      "arcturusId": 9411
+    },
+    {
+      "name": "HotelViewLandingSaveSceneComposer",
+      "id": 12088,
+      "arcturusId": 9412
+    },
+    {
+      "name": "HotelViewLandingVoteComposer",
+      "id": 12089,
+      "arcturusId": 9413
+    },
+    {
+      "name": "HotelViewLandingResetVotesComposer",
+      "id": 12090,
+      "arcturusId": 9414
+    },
+    {
+      "name": "UseHabbiconComposer",
+      "id": 12091,
+      "arcturusId": 9417
+    },
+    {
+      "name": "ReceptionImagesRequestComposer",
+      "id": 12092,
+      "arcturusId": 9418
+    },
+    {
+      "name": "ReceptionImageUploadComposer",
+      "id": 12093,
+      "arcturusId": 9419
+    },
+    {
+      "name": "CustomBadgesRequestComposer",
+      "id": 12094,
+      "arcturusId": 9450
+    },
+    {
+      "name": "CustomBadgeSaveComposer",
+      "id": 12095,
+      "arcturusId": 9451
+    },
+    {
+      "name": "CustomBadgeDeleteComposer",
+      "id": 12096,
+      "arcturusId": 9452
+    },
+    {
+      "name": "CustomBadgeTextsRequestComposer",
+      "id": 12097,
+      "arcturusId": 9453
+    },
+    {
+      "name": "CreditsResponseComposer",
+      "id": 12098,
+      "arcturusId": 9460
+    },
+    {
+      "name": "EmuStatsRequestComposer",
+      "id": 12099,
+      "arcturusId": 9470
+    },
+    {
+      "name": "TranslationLanguagesRequestComposer",
+      "id": 12100,
+      "arcturusId": 10032
+    },
+    {
+      "name": "TranslationTextRequestComposer",
+      "id": 12101,
+      "arcturusId": 10033
+    },
+    {
+      "name": "FurniEditorSearchComposer",
+      "id": 12102,
+      "arcturusId": 10040
+    },
+    {
+      "name": "FurniEditorDetailComposer",
+      "id": 12103,
+      "arcturusId": 10041
+    },
+    {
+      "name": "FurniEditorBySpriteComposer",
+      "id": 12104,
+      "arcturusId": 10042
+    },
+    {
+      "name": "FurniEditorInteractionsComposer",
+      "id": 12105,
+      "arcturusId": 10043
+    },
+    {
+      "name": "FurniEditorUpdateComposer",
+      "id": 12106,
+      "arcturusId": 10044
+    },
+    {
+      "name": "FurniEditorDeleteComposer",
+      "id": 12107,
+      "arcturusId": 10045
+    },
+    {
+      "name": "FurniEditorUpdateFurnidataComposer",
+      "id": 12108,
+      "arcturusId": 10046
+    },
+    {
+      "name": "FurniEditorRevertFurnidataComposer",
+      "id": 12109,
+      "arcturusId": 10048
+    },
+    {
+      "name": "FurniEditorImportTextComposer",
+      "id": 12110,
+      "arcturusId": 10049
+    },
+    {
+      "name": "CatalogAdminSavePageComposer",
+      "id": 12111,
+      "arcturusId": 10050
+    },
+    {
+      "name": "CatalogAdminCreatePageComposer",
+      "id": 12112,
+      "arcturusId": 10051
+    },
+    {
+      "name": "CatalogAdminDeletePageComposer",
+      "id": 12113,
+      "arcturusId": 10052
+    },
+    {
+      "name": "CatalogAdminSaveOfferComposer",
+      "id": 12114,
+      "arcturusId": 10053
+    },
+    {
+      "name": "CatalogAdminCreateOfferComposer",
+      "id": 12115,
+      "arcturusId": 10054
+    },
+    {
+      "name": "CatalogAdminDeleteOfferComposer",
+      "id": 12116,
+      "arcturusId": 10055
+    },
+    {
+      "name": "CatalogAdminMovePageComposer",
+      "id": 12117,
+      "arcturusId": 10057
+    },
+    {
+      "name": "CatalogAdminLoadOfferComposer",
+      "id": 12118,
+      "arcturusId": 10062
+    },
+    {
+      "name": "CatalogAdminLoadPageComposer",
+      "id": 12119,
+      "arcturusId": 10063
+    },
+    {
+      "name": "CatalogAdminSetPageEnabledComposer",
+      "id": 12120,
+      "arcturusId": 10064
+    },
+    {
+      "name": "CatalogAdminSetPageVisibleComposer",
+      "id": 12121,
+      "arcturusId": 10065
+    },
+    {
+      "name": "CatalogAdminReorderOffersComposer",
+      "id": 12122,
+      "arcturusId": 10066
+    },
+    {
+      "name": "CatalogStudioOpenSessionComposer",
+      "id": 12123,
+      "arcturusId": 10067
+    },
+    {
+      "name": "CatalogStudioHistoryComposer",
+      "id": 12124,
+      "arcturusId": 10071
+    },
+    {
+      "name": "CatalogStudioUndoComposer",
+      "id": 12125,
+      "arcturusId": 10072
+    },
+    {
+      "name": "CatalogStudioValidateComposer",
+      "id": 12126,
+      "arcturusId": 10073
+    },
+    {
+      "name": "CatalogStudioExportComposer",
+      "id": 12127,
+      "arcturusId": 10078
+    },
+    {
+      "name": "CatalogStudioDocumentDryRunComposer",
+      "id": 12128,
+      "arcturusId": 10079
+    },
+    {
+      "name": "CatalogStudioDocumentApplyComposer",
+      "id": 12129,
+      "arcturusId": 10080
+    },
+    {
+      "name": "DiscordLinkRequestComposer",
+      "id": 12130,
+      "arcturusId": 10300
+    },
+    {
+      "name": "DiscordUnlinkComposer",
+      "id": 12131,
+      "arcturusId": 10301
+    },
+    {
+      "name": "DiscordStatusRequestComposer",
+      "id": 12132,
+      "arcturusId": 10302
+    }
+  ],
+  "serverToClient": [
+    {
+      "name": "MentionReceivedEvent",
+      "id": 12500,
+      "arcturusId": 4801
+    },
+    {
+      "name": "MentionsListEvent",
+      "id": 12501,
+      "arcturusId": 4802
+    },
+    {
+      "name": "BattlePassEvent",
+      "id": 12502,
+      "arcturusId": 4822
+    },
+    {
+      "name": "BattlePassAdminEvent",
+      "id": 12503,
+      "arcturusId": 4827
+    },
+    {
+      "name": "FurniStyleEvent",
+      "id": 12504,
+      "arcturusId": 4830
+    },
+    {
+      "name": "RoomSurfaceStyleEvent",
+      "id": 12505,
+      "arcturusId": 4835
+    },
+    {
+      "name": "RoomAmbientEvent",
+      "id": 12506,
+      "arcturusId": 4837
+    },
+    {
+      "name": "GramFeedEvent",
+      "id": 12507,
+      "arcturusId": 4851
+    },
+    {
+      "name": "GramPostUpdateEvent",
+      "id": 12508,
+      "arcturusId": 4853
+    },
+    {
+      "name": "GramCommentsEvent",
+      "id": 12509,
+      "arcturusId": 4855
+    },
+    {
+      "name": "GramPhotosEvent",
+      "id": 12510,
+      "arcturusId": 4859
+    },
+    {
+      "name": "GramNewPostEvent",
+      "id": 12511,
+      "arcturusId": 4862
+    },
+    {
+      "name": "GramProfileEvent",
+      "id": 12512,
+      "arcturusId": 4864
+    },
+    {
+      "name": "MessengerMessageDeletedEvent",
+      "id": 12513,
+      "arcturusId": 4906
+    },
+    {
+      "name": "FriendRoomsEvent",
+      "id": 12514,
+      "arcturusId": 4910
+    },
+    {
+      "name": "HanditemBlockStateMessageEvent",
+      "id": 12515,
+      "arcturusId": 5105
+    },
+    {
+      "name": "TranslationLanguagesEvent",
+      "id": 12516,
+      "arcturusId": 5106
+    },
+    {
+      "name": "TranslationResultEvent",
+      "id": 12517,
+      "arcturusId": 5107
+    },
+    {
+      "name": "DiscordLinkStatusEvent",
+      "id": 12518,
+      "arcturusId": 5300
+    },
+    {
+      "name": "UserPrefixesEvent",
+      "id": 12519,
+      "arcturusId": 7001
+    },
+    {
+      "name": "PrefixReceivedEvent",
+      "id": 12520,
+      "arcturusId": 7002
+    },
+    {
+      "name": "ActivePrefixUpdatedEvent",
+      "id": 12521,
+      "arcturusId": 7003
+    },
+    {
+      "name": "UserNickIconsEvent",
+      "id": 12522,
+      "arcturusId": 7004
+    },
+    {
+      "name": "CustomPrefixPurchaseFailedEvent",
+      "id": 12523,
+      "arcturusId": 7005
+    },
+    {
+      "name": "YouTubeRoomBroadcastEvent",
+      "id": 12524,
+      "arcturusId": 8001
+    },
+    {
+      "name": "YouTubeRoomWatchersEvent",
+      "id": 12525,
+      "arcturusId": 8002
+    },
+    {
+      "name": "YouTubeRoomSettingsEvent",
+      "id": 12526,
+      "arcturusId": 8003
+    },
+    {
+      "name": "HousekeepingUserDetailEvent",
+      "id": 12527,
+      "arcturusId": 9200
+    },
+    {
+      "name": "HousekeepingActionResultEvent",
+      "id": 12528,
+      "arcturusId": 9201
+    },
+    {
+      "name": "HousekeepingRoomDetailEvent",
+      "id": 12529,
+      "arcturusId": 9202
+    },
+    {
+      "name": "HousekeepingRoomListEvent",
+      "id": 12530,
+      "arcturusId": 9203
+    },
+    {
+      "name": "HousekeepingDashboardEvent",
+      "id": 12531,
+      "arcturusId": 9204
+    },
+    {
+      "name": "HousekeepingActionLogEvent",
+      "id": 12532,
+      "arcturusId": 9205
+    },
+    {
+      "name": "BadgeLeaderboardEvent",
+      "id": 12533,
+      "arcturusId": 9370
+    },
+    {
+      "name": "BadgeAdminPageEvent",
+      "id": 12534,
+      "arcturusId": 9380
+    },
+    {
+      "name": "BadgeAdminResultEvent",
+      "id": 12535,
+      "arcturusId": 9381
+    },
+    {
+      "name": "RareValuesEvent",
+      "id": 12536,
+      "arcturusId": 9400
+    },
+    {
+      "name": "WheelDataEvent",
+      "id": 12537,
+      "arcturusId": 9401
+    },
+    {
+      "name": "WheelResultEvent",
+      "id": 12538,
+      "arcturusId": 9402
+    },
+    {
+      "name": "WheelRecentWinsEvent",
+      "id": 12539,
+      "arcturusId": 9403
+    },
+    {
+      "name": "WheelAdminPrizesEvent",
+      "id": 12540,
+      "arcturusId": 9404
+    },
+    {
+      "name": "SoundboardSettingsEvent",
+      "id": 12541,
+      "arcturusId": 9405
+    },
+    {
+      "name": "SoundboardPlayEvent",
+      "id": 12542,
+      "arcturusId": 9406
+    },
+    {
+      "name": "HotelViewLandingEvent",
+      "id": 12543,
+      "arcturusId": 9409
+    },
+    {
+      "name": "ReceptionImagesEvent",
+      "id": 12544,
+      "arcturusId": 9418
+    },
+    {
+      "name": "ReceptionImageResultEvent",
+      "id": 12545,
+      "arcturusId": 9419
+    },
+    {
+      "name": "SoundboardPlayDeniedEvent",
+      "id": 12546,
+      "arcturusId": 9440
+    },
+    {
+      "name": "SoundboardCatalogEvent",
+      "id": 12547,
+      "arcturusId": 9441
+    },
+    {
+      "name": "SoundboardCatalogResultEvent",
+      "id": 12548,
+      "arcturusId": 9442
+    },
+    {
+      "name": "CustomBadgesEvent",
+      "id": 12549,
+      "arcturusId": 9450
+    },
+    {
+      "name": "CustomBadgeResultEvent",
+      "id": 12550,
+      "arcturusId": 9451
+    },
+    {
+      "name": "CustomBadgeTextsEvent",
+      "id": 12551,
+      "arcturusId": 9452
+    },
+    {
+      "name": "CreditsChallengeEvent",
+      "id": 12552,
+      "arcturusId": 9460
+    },
+    {
+      "name": "EmuStatsEvent",
+      "id": 12553,
+      "arcturusId": 9470
+    },
+    {
+      "name": "FurniEditorSearchResultEvent",
+      "id": 12554,
+      "arcturusId": 10040
+    },
+    {
+      "name": "FurniEditorDetailResultEvent",
+      "id": 12555,
+      "arcturusId": 10041
+    },
+    {
+      "name": "FurniEditorInteractionsResultEvent",
+      "id": 12556,
+      "arcturusId": 10043
+    },
+    {
+      "name": "FurniEditorResultEvent",
+      "id": 12557,
+      "arcturusId": 10044
+    },
+    {
+      "name": "FurniEditorImportTextResultEvent",
+      "id": 12558,
+      "arcturusId": 10049
+    },
+    {
+      "name": "CatalogAdminResultEvent",
+      "id": 12559,
+      "arcturusId": 10059
+    },
+    {
+      "name": "CatalogAdminOfferDetailsEvent",
+      "id": 12560,
+      "arcturusId": 10062
+    },
+    {
+      "name": "CatalogAdminPageDetailsEvent",
+      "id": 12561,
+      "arcturusId": 10063
+    },
+    {
+      "name": "CatalogStudioSessionEvent",
+      "id": 12562,
+      "arcturusId": 10067
+    },
+    {
+      "name": "CatalogStudioHistoryEvent",
+      "id": 12563,
+      "arcturusId": 10071
+    },
+    {
+      "name": "CatalogStudioUndoEvent",
+      "id": 12564,
+      "arcturusId": 10072
+    },
+    {
+      "name": "CatalogStudioValidationEvent",
+      "id": 12565,
+      "arcturusId": 10073
+    },
+    {
+      "name": "CatalogStudioDocumentResultEvent",
+      "id": 12566,
+      "arcturusId": 10078
+    }
+  ]
+}
