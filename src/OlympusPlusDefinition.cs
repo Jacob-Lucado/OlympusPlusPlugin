@@ -33,6 +33,8 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Shared.UserContent>();
         services.AddSingleton<Gram.GramService>();
         services.AddSingleton<Gram.GramBroadcaster>();
+        services.AddSingleton<Badges.CustomBadgeService>();
+        services.AddSingleton<HotelView.ReceptionImageService>();
         services.AddSingleton<Shared.StaffGrants>();
     }
 }

@@ -17,6 +17,8 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 - Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
 - Identity: nick icons, prefixes from the hotel's list or made by the player, the order they show in, and infostand decoration. The whole room sees every change at once.
+- Custom badges: players draw 40x40 badges in the badge creator, edit and delete them. The image goes into the badge folder the client loads badges from, and every client learns the badge's name.
+- Hotel view images: staff who edit the hotel view upload artwork into the client's images/reception folder.
 - Gram: the phone's photo feed. Players post camera photos they own or short texts, and photos published from the camera are posted too. They like, comment and follow; feeds show the whole hotel, home (friends and followed players), popular posts or one player. New posts appear live.
 - Chat GIFs and voice messages: GIFs come from Klipy (set `klipy.app.key` in the client's ui-config). Voice messages up to 30 seconds are saved on the emulator and served at `/usercontent/voice/`, then removed after 7 days.
 - Soundboard: the room owner turns it on and everyone in the room hears the sounds players play, with a short cooldown per player. The first start adds 15 sounds that ship with the client. Staff edit the list in Housekeeping.
@@ -60,6 +62,12 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.usercontent.directory` | `usercontent` | Folder for uploaded files: voice messages, Gram photos, custom badges and hotel view images. |
 | `olympus.usercontent.url` | `http://127.0.0.1:8080/usercontent/` | Public address of that folder. Use your web server's public address behind a proxy, and set the client's `chat.attachments.voice.url` to the `voice/` folder under it. |
 | `olympus.gram.photo_url` | (empty) | Address in front of `/camera/<id>.png` for Gram photos. Empty uses the client's own site. |
+| `olympus.custombadges.directory` | (empty) | The folder `badge.asset.url` points to (the album1584 folder), on the machine that serves it. Custom badges stay off until it is set. |
+| `olympus.custombadges.max` | `5` | Custom badges per player. |
+| `olympus.custombadges.price` | `0` | Price of a new custom badge. |
+| `olympus.custombadges.currency` | `-1` | -1 for credits, or a currency type. |
+| `olympus.custombadges.max_bytes` | `20000` | Largest badge image. |
+| `olympus.reception.directory` | (empty) | The client's `images/reception` folder, on the machine that serves it. Uploads stay off until it is set. |
 | `olympus.soundboard.cooldown_seconds` | `5` | Seconds a player waits between soundboard sounds. |
 | `battlepass.xp_per_login` | `50` | XP for each day a player logs in during the season. |
 | `battlepass.xp_per_hour` | `30` | XP for each hour online during the season. |
