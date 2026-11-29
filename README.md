@@ -17,6 +17,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 - Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
 - Identity: nick icons, prefixes from the hotel's list or made by the player, the order they show in, and infostand decoration. The whole room sees every change at once.
+- Room YouTube player: the room owner turns it on in the room settings and plays a YouTube video, with a playlist, for everyone in the room. Players who walk in later catch up, and the player shows who is watching.
 - Battle Pass: seasons with a free and a premium reward track. Players earn XP from tasks, from each day they log in and from time online. Rewards are credits, duckets, any other currency, badges or furni, and the premium track needs Habbo Club. Staff edit seasons, rewards and tasks in the client. The first start adds an example season.
 
 More features follow.
