@@ -14,6 +14,7 @@
 	<ItemGroup>
 		<!-- The emulator loads its own copy; the plugin folder must not carry one. -->
 		<ProjectReference Include="$(PlusEmuDir)/Plus Emulator.csproj" Private="false" />
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 
 	<!-- bin/<configuration>/plugin/OlympusPlus is the folder to copy into the emulator's plugins folder. -->

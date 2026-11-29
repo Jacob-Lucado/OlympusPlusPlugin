@@ -2,7 +2,7 @@
 
 The server side of [OlympusPlus](https://github.com/Jacob-Lucado/OlympusPlus) for PlusEMU. OlympusPlus is the Olympus interface ported to PlusEMU; this plugin adds what that interface needs from the emulator and PlusEMU does not have on its own.
 
-It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range), `IRoomEntryListener`, `IRoomChatListener` and `IProgressListener` with the `accept_friend` and `purchase_photo` actions.
+It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range), `IRoomEntryListener`, `IRoomChatListener` and `IProgressListener` with the `accept_friend` and `purchase_photo` actions, and `IWebEndpoints`.
 
 ## Features
 
@@ -17,6 +17,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 - Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
 - Identity: nick icons, prefixes from the hotel's list or made by the player, the order they show in, and infostand decoration. The whole room sees every change at once.
+- Chat GIFs and voice messages: GIFs come from Klipy (set `klipy.app.key` in the client's ui-config). Voice messages up to 30 seconds are saved on the emulator and served at `/usercontent/voice/`, then removed after 7 days.
 - Soundboard: the room owner turns it on and everyone in the room hears the sounds players play, with a short cooldown per player. The first start adds 15 sounds that ship with the client. Staff edit the list in Housekeeping.
 - Room YouTube player: the room owner turns it on in the room settings and plays a YouTube video, with a playlist, for everyone in the room. Players who walk in later catch up, and the player shows who is watching.
 - Battle Pass: seasons with a free and a premium reward track. Players earn XP from tasks, from each day they log in and from time online. Rewards are credits, duckets, any other currency, badges or furni, and the premium track needs Habbo Club. Staff edit seasons, rewards and tasks in the client. The first start adds an example season.
@@ -55,6 +56,8 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.prefix.price.credits`, `olympus.prefix.price.points`, `olympus.prefix.price.points.type` | `0`, `500`, `0` | Price of a custom prefix. |
 | `olympus.prefix.font.price.credits`, `olympus.prefix.font.price.points`, `olympus.prefix.font.price.points.type` | `0`, `250`, `0` | Added to the price when the player picks a font. |
 | `olympus.prefix.blacklist` | `admin;staff;moderator;...` | Words a custom prefix can't contain, split by `;`. The word filter applies too. |
+| `olympus.usercontent.directory` | `usercontent` | Folder for uploaded files: voice messages, Gram photos, custom badges and hotel view images. |
+| `olympus.usercontent.url` | `http://127.0.0.1:8080/usercontent/` | Public address of that folder. Use your web server's public address behind a proxy, and set the client's `chat.attachments.voice.url` to the `voice/` folder under it. |
 | `olympus.soundboard.cooldown_seconds` | `5` | Seconds a player waits between soundboard sounds. |
 | `battlepass.xp_per_login` | `50` | XP for each day a player logs in during the season. |
 | `battlepass.xp_per_hour` | `30` | XP for each hour online during the season. |
