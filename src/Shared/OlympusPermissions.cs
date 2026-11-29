@@ -23,4 +23,7 @@ public static class OlympusPermissions
 
     /// <summary>Edit Battle Pass seasons, rewards and tasks.</summary>
     public const string BattlePassManage = "rewardtrack.manage";
+
+    /// <summary>Edit the soundboard's list of sounds.</summary>
+    public const string SoundboardManage = "command.update_configuration";
 }

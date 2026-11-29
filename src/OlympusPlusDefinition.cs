@@ -29,6 +29,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Identity.IdentitySync>();
         services.AddSingleton<BattlePass.BattlePassService>();
         services.AddSingleton<Rooms.RoomYouTubeService>();
+        services.AddSingleton<Rooms.SoundboardService>();
         services.AddSingleton<Shared.StaffGrants>();
     }
 }
