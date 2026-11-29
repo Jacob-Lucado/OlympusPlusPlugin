@@ -11,4 +11,10 @@ public static class OlympusPermissions
 
     /// <summary>See the emulator status panel.</summary>
     public const string EmuStats = "command.stats";
+
+    /// <summary>Mention everyone online with <c>@everyone</c>.</summary>
+    public const string MentionEveryone = "command.alert";
+
+    /// <summary>Mention every online friend with <c>@friends</c>.</summary>
+    public const string MentionFriends = "command.roomalert";
 }

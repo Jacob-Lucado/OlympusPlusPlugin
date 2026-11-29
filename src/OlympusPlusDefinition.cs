@@ -23,5 +23,6 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Catalog.RareValues>();
         services.AddSingleton<Badges.BadgeLeaderboard>();
         services.AddSingleton<Staff.EmuStats>();
+        services.AddSingleton<Mentions.MentionService>();
     }
 }

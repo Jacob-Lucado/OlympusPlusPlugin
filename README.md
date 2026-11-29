@@ -2,7 +2,7 @@
 
 The server side of [OlympusPlus](https://github.com/Jacob-Lucado/OlympusPlus) for PlusEMU. OlympusPlus is the Olympus interface ported to PlusEMU; this plugin adds what that interface needs from the emulator and PlusEMU does not have on its own.
 
-It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range) and `IRoomEntryListener`.
+It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 range), `IRoomEntryListener` and `IRoomChatListener`.
 
 ## Features
 
@@ -14,6 +14,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Badge leaderboard: total badges, achievement score and one board per badge rarity.
 - Friends' rooms: where your friends are right now, for the friends dock.
 - Emulator stats panel for staff.
+- Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 
 More features follow.
 
@@ -36,6 +37,12 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.hotel.timezone` | `America/New_York` | The time zone day cycles run on. |
 | `olympus.badge_leaderboard.cache_seconds` | `300` | How long the badge leaderboard is kept before it is built again. |
 | `olympus.badge_leaderboard.entries_per_board` | `100` | Players shown on each board. |
+| `mentions.enabled` | `1` | `0` turns mentions off. |
+| `mentions.cooldown.ms` | `3000` | Wait between two mentions by one player. |
+| `mentions.room.cooldown.ms` | `15000` | Wait between two `@room`, `@friends` or `@everyone` mentions. |
+| `mentions.max.targets` | `50` | The most people one message can mention. |
+| `mentions.store.limit` | `50` | Mentions shown in the list. |
+| `mentions.room.aliases`, `mentions.friends.aliases`, `mentions.everyone.aliases` | `room`, `friends`, `all,everyone` | Words that mention a group. |
 | `olympus.badge_leaderboard.rarity.<tier>_max_owners` | rare 50, epic 10, legendary 3, mythical 2 | The most owners a badge can have and still count as that rarity. |
 
 ## Permissions
@@ -46,6 +53,8 @@ PlusEMU only knows its own permission keys, so each staff tool uses the closest 
 | --- | --- |
 | Edit the hotel view landing page | `command.update_promotions` |
 | See the emulator stats panel | `command.stats` |
+| Mention everyone online with `@everyone` | `command.alert` |
+| Mention every online friend with `@friends` | `command.roomalert` |
 
 ## Packets
 
