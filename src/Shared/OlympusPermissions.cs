@@ -17,4 +17,7 @@ public static class OlympusPermissions
 
     /// <summary>Mention every online friend with <c>@friends</c>.</summary>
     public const string MentionFriends = "command.roomalert";
+
+    /// <summary>Edit the fortune wheel prizes.</summary>
+    public const string FortuneWheelManage = "fortune_wheel.manage";
 }

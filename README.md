@@ -15,6 +15,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Friends' rooms: where your friends are right now, for the friends dock.
 - Emulator stats panel for staff.
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
+- Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
 
 More features follow.
 
@@ -37,6 +38,8 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.hotel.timezone` | `America/New_York` | The time zone day cycles run on. |
 | `olympus.badge_leaderboard.cache_seconds` | `300` | How long the badge leaderboard is kept before it is built again. |
 | `olympus.badge_leaderboard.entries_per_board` | `100` | Players shown on each board. |
+| `wheel.free_spins_per_day` | `1` | Free spins everyone gets each day. |
+| `wheel.spin_cost`, `wheel.spin_cost_type` | `50`, `5` | Price of an extra spin; the type is -1 credits, 0 duckets, 5 diamonds. |
 | `mentions.enabled` | `1` | `0` turns mentions off. |
 | `mentions.cooldown.ms` | `3000` | Wait between two mentions by one player. |
 | `mentions.room.cooldown.ms` | `15000` | Wait between two `@room`, `@friends` or `@everyone` mentions. |
@@ -55,6 +58,7 @@ PlusEMU only knows its own permission keys, so each staff tool uses the closest 
 | See the emulator stats panel | `command.stats` |
 | Mention everyone online with `@everyone` | `command.alert` |
 | Mention every online friend with `@friends` | `command.roomalert` |
+| Edit the fortune wheel prizes | `fortune_wheel.manage` |
 
 ## Packets
 

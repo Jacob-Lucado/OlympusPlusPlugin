@@ -237,10 +237,10 @@ public sealed class MentionService(IDatabase database, IGameClientManager client
     private bool Accepts(int userId, bool broadcast)
     {
         using var connection = database.Connection();
-        var row = connection.QueryFirstOrDefault<(bool Enabled, bool Mass)?>(
+        var row = connection.QueryFirstOrDefault<PreferenceRow>(
             "SELECT mentions_enabled, mass_mentions_enabled FROM olympus_mention_preferences WHERE user_id = @userId", new { userId });
 
-        return row is not { } preferences || preferences.Enabled && (!broadcast || preferences.Mass);
+        return row is null || row.MentionsEnabled && (!broadcast || row.MassMentionsEnabled);
     }
 
     private HashSet<string> Aliases(string key, string fallback) =>
@@ -250,6 +250,12 @@ public sealed class MentionService(IDatabase database, IGameClientManager client
     private int Setting(string key, int fallback) => int.TryParse(settings.GetOptionalValue(key), out var value) ? value : fallback;
 
     private static string Cut(string? text, int length) => (text ?? "").Length > length ? text![..length] : text ?? "";
+
+    private sealed class PreferenceRow
+    {
+        public bool MentionsEnabled { get; set; }
+        public bool MassMentionsEnabled { get; set; }
+    }
 }
 
 public sealed class MentionChatListener(MentionService mentions) : IRoomChatListener
