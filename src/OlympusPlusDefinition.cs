@@ -25,5 +25,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Staff.EmuStats>();
         services.AddSingleton<Mentions.MentionService>();
         services.AddSingleton<FortuneWheel.FortuneWheelService>();
+        services.AddSingleton<Identity.IdentityService>();
+        services.AddSingleton<Identity.IdentitySync>();
     }
 }

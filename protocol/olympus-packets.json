@@ -1002,6 +1002,11 @@
       "name": "CatalogStudioDocumentResultEvent",
       "id": 12566,
       "arcturusId": 10078
+    },
+    {
+      "name": "RoomUnitCustomizationEvent",
+      "id": 12567,
+      "arcturusId": 3920
     }
   ]
 }

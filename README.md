@@ -6,8 +6,8 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 
 ## Features
 
-- Room surface style: floor and wall opacity and tint, and the colour behind the room.
-- Room ambient: colour grading for a room, fixed or as a day cycle.
+- Room surface style: floor and wall opacity and tint, and the color behind the room.
+- Room ambient: color grading for a room, fixed or as a day cycle.
 - Builders Tool furni style: opacity, size, offset and tint, for one furni or the whole room.
 - Hotel view landing page: artwork, the viewer's avatar, five promo boxes, community goals with votes and rewards, and the Hall of Fame.
 - Rare values: the shop price of every furni sold alone for diamonds.
@@ -16,6 +16,7 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Emulator stats panel for staff.
 - Mentions: `@name`, `@room`, `@friends` and `@everyone` in room chat, stored and shown live.
 - Fortune wheel: daily free spins, bought spins, weighted prizes and the in-client prize editor.
+- Identity: nick icons, prefixes from the hotel's list or made by the player, the order they show in, and infostand decoration. The whole room sees every change at once.
 
 More features follow.
 
@@ -46,6 +47,11 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `mentions.max.targets` | `50` | The most people one message can mention. |
 | `mentions.store.limit` | `50` | Mentions shown in the list. |
 | `mentions.room.aliases`, `mentions.friends.aliases`, `mentions.everyone.aliases` | `room`, `friends`, `all,everyone` | Words that mention a group. |
+| `olympus.prefix.max.length` | `15` | The most characters a custom prefix can have. |
+| `olympus.prefix.max.owned` | `60` | The most prefixes one player can own. |
+| `olympus.prefix.price.credits`, `olympus.prefix.price.points`, `olympus.prefix.price.points.type` | `0`, `500`, `0` | Price of a custom prefix. |
+| `olympus.prefix.font.price.credits`, `olympus.prefix.font.price.points`, `olympus.prefix.font.price.points.type` | `0`, `250`, `0` | Added to the price when the player picks a font. |
+| `olympus.prefix.blacklist` | `admin;staff;moderator;...` | Words a custom prefix can't contain, split by `;`. The word filter applies too. |
 | `olympus.badge_leaderboard.rarity.<tier>_max_owners` | rare 50, epic 10, legendary 3, mythical 2 | The most owners a badge can have and still count as that rarity. |
 
 ## Permissions

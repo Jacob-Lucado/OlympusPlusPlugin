@@ -410,4 +410,6 @@ public static class Outgoing
     public const uint CatalogStudioValidation = 12565;
     /// <summary>CatalogStudioDocumentResultEvent (Arcturus 10078).</summary>
     public const uint CatalogStudioDocumentResult = 12566;
+    /// <summary>RoomUnitCustomizationEvent (Arcturus 3920).</summary>
+    public const uint RoomUnitCustomization = 12567;
 }
