@@ -482,7 +482,7 @@ public sealed partial class IdentityService(IDatabase database, ISettingsManager
 
     private static bool ValidIcon(string? icon) => icon is not null && icon.Length <= 16 && !icon.Any(IsMarkup);
 
-    // One colour for the whole text, or one per character.
+    // One color for the whole text, or one per character.
     private static bool ValidColor(string? color, string text)
     {
         if (string.IsNullOrEmpty(color) || color.Length > 255) {

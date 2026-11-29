@@ -197,7 +197,7 @@ public sealed class CustomPrefixPurchaseFailedComposer(string message) : IServer
 
 internal static class PrefixLook
 {
-    /// <summary>How every prefix packet spells a prefix: id, text, colour, emoji, effect, font.</summary>
+    /// <summary>How every prefix packet spells a prefix: id, text, color, emoji, effect, font.</summary>
     public static void Write(IOutgoingPacket packet, OwnedPrefix prefix)
     {
         packet.WriteInteger(prefix.Id);

@@ -12,7 +12,7 @@ using Plus.HabboHotel.Rooms;
 namespace OlympusPlus.Rooms;
 
 /// <summary>
-/// The colour grading of one moment. The colour is a 0xRRGGBB multiplier; brightness, saturation and contrast are
+/// The color grading of one moment. The color is a 0xRRGGBB multiplier; brightness, saturation and contrast are
 /// percents, and 100 leaves the room as it is.
 /// </summary>
 public sealed record AmbientGrade
@@ -38,7 +38,7 @@ public sealed record AmbientGrade
 
     public static AmbientGrade Neutral { get; } = new(NeutralColor, 100, 100, 100);
 
-    // Rounded the same way as the client, so both sides settle on the same colour.
+    // Rounded the same way as the client, so both sides settle on the same color.
     private static int LiftTint(int color)
     {
         var red = (color >> 16) & 0xFF;

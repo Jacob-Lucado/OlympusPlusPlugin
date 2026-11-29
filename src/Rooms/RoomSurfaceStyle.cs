@@ -10,7 +10,7 @@ using Plus.HabboHotel.Rooms;
 namespace OlympusPlus.Rooms;
 
 /// <summary>
-/// Opacity and tint of a room's floor and walls, and the colour behind the room. Alpha is a percent, a tint is
+/// Opacity and tint of a room's floor and walls, and the color behind the room. Alpha is a percent, a tint is
 /// 0xRRGGBB or -1 for none, and the background is 0xRRGGBB or -1 for the stock black.
 /// </summary>
 public sealed record RoomSurfaceStyle
