@@ -11,7 +11,7 @@ namespace OlympusPlus.Shared;
 /// </summary>
 public sealed class StaffGrants(IDatabase database, IAccessControl access)
 {
-    private static readonly string[] EditorKeys = [OlympusPermissions.BattlePassManage, OlympusPermissions.FortuneWheelManage];
+    private static readonly string[] EditorKeys = [OlympusPermissions.BattlePassManage, OlympusPermissions.FortuneWheelManage, PermissionKeys.CommandUpdateBadgeDefinitions];
 
     public void Apply()
     {
