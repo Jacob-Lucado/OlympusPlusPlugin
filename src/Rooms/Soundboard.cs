@@ -72,7 +72,7 @@ public sealed class SoundboardService(IDatabase database, ISettingsManager setti
 {
     public const int MaxSounds = 200;
 
-    private readonly ConcurrentDictionary<uint, bool> _rooms = new();
+    private readonly ConcurrentDictionary<uint, bool?> _rooms = new();
     private readonly ConcurrentDictionary<int, DateTimeOffset> _lastPlayed = new();
     private readonly Lock _sync = new();
     private IReadOnlyList<SoundboardSound>? _sounds;
@@ -101,12 +101,20 @@ public sealed class SoundboardService(IDatabase database, ISettingsManager setti
 
     public IEnumerable<SoundboardSound> PlayableBy(Habbo habbo) => Sounds.Where(sound => sound.Enabled && sound.MinRank <= habbo.Access.SecurityLevel);
 
-    public bool Enabled(uint roomId) => _rooms.GetOrAdd(roomId, id =>
-    {
-        using var connection = database.Connection();
+    /// <summary>Rooms that never chose a setting follow olympus.soundboard.rooms_default (on unless set to 0).</summary>
+    public bool DefaultEnabled => settings.GetOptionalValue("olympus.soundboard.rooms_default")?.Trim() != "0";
 
-        return connection.ExecuteScalar<bool?>("SELECT enabled FROM olympus_room_soundboard WHERE room_id = @id", new { id }) ?? false;
-    });
+    public bool Enabled(uint roomId)
+    {
+        var chosen = _rooms.GetOrAdd(roomId, id =>
+        {
+            using var connection = database.Connection();
+
+            return connection.ExecuteScalar<bool?>("SELECT enabled FROM olympus_room_soundboard WHERE room_id = @id", new { id });
+        });
+
+        return chosen ?? DefaultEnabled;
+    }
 
     public void SetEnabled(uint roomId, bool enabled)
     {
