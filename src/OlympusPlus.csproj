@@ -7,6 +7,7 @@
 		<AssemblyName>OlympusPlus</AssemblyName>
 		<RootNamespace>OlympusPlus</RootNamespace>
 		<Version>0.1.0</Version>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<!-- The PlusEMU checkout to build against. -->
 		<PlusEmuDir Condition="'$(PlusEmuDir)' == ''">$(MSBuildThisFileDirectory)../../EMU</PlusEmuDir>
 	</PropertyGroup>
@@ -15,11 +16,13 @@
 		<!-- The emulator loads its own copy; the plugin folder must not carry one. -->
 		<ProjectReference Include="$(PlusEmuDir)/Plus Emulator.csproj" Private="false" />
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<!-- Hashes reset passwords the way the CMS checks them. -->
+		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
 	</ItemGroup>
 
 	<!-- bin/<configuration>/plugin/OlympusPlus is the folder to copy into the emulator's plugins folder. -->
 	<Target Name="CollectPlugin" AfterTargets="Build">
-		<Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(MSBuildThisFileDirectory)bin/$(Configuration)/plugin/OlympusPlus" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)$(TargetName).deps.json;$(TargetDir)BCrypt.Net-Next.dll" DestinationFolder="$(MSBuildThisFileDirectory)bin/$(Configuration)/plugin/OlympusPlus" SkipUnchangedFiles="true" />
 	</Target>
 
 	<ItemGroup>
