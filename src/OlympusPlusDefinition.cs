@@ -39,5 +39,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Chat.TranslationService>();
         services.AddSingleton<Identity.DiscordLinkService>();
         services.AddSingleton<Staff.HousekeepingService>();
+        services.AddSingleton<Catalog.CatalogAdminService>();
+        services.AddSingleton<Catalog.FurniEditorService>();
     }
 }
