@@ -36,5 +36,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Badges.CustomBadgeService>();
         services.AddSingleton<HotelView.ReceptionImageService>();
         services.AddSingleton<Shared.StaffGrants>();
+        services.AddSingleton<Chat.TranslationService>();
+        services.AddSingleton<Identity.DiscordLinkService>();
     }
 }
