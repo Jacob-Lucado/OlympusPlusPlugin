@@ -23,6 +23,14 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Chat GIFs and voice messages: GIFs come from Klipy (set `klipy.app.key` in the client's ui-config). Voice messages up to 30 seconds are saved on the emulator and served at `/usercontent/voice/`, then removed after 7 days.
 - Soundboard: the room owner turns it on and everyone in the room hears the sounds players play, with a short cooldown per player. The first start adds 15 sounds that ship with the client. Staff edit the list in Housekeeping.
 - Room YouTube player: the room owner turns it on in the room settings and plays a YouTube video, with a playlist, for everyone in the room. Players who walk in later catch up, and the player shows who is watching.
+- Translation: players translate chat through the Google Cloud Translation API. Set `olympus.translation.google.key` to turn it on.
+- Discord: the Discord window shows the link the website keeps in `website_discord_accounts`. Players link on the website and can unlink in the hotel.
+- Friend messages: players delete their own messages for both sides. The moderation log keeps them.
+- Builders Club: the furni count for the Builders Club window.
+- Housekeeping: find players and rooms, ban, unban, mute, kick, disconnect, change a role, trade lock, reset a password, give currencies, furni or HC, send a hotel alert, open, close, mute, empty, transfer or delete a room, and read the dashboard and the action log. Every action goes through PlusEMU's own services, and staff cannot act on someone who outranks them. A reset password is hashed the way the website checks it and signs the player out.
+- Badge admin: every badge with its owner count, a rarity staff pin for the badge leaderboard, and badge uploads into the hotel's badge folder.
+- Catalog editor: pages and offers saved straight into PlusEMU's catalog tables. Every change goes live at once, reloads the catalog for everyone and is written to `catalog_admin_log`. PlusEMU has no drafts, so undo and SQL import or export are off.
+- Furni editor: edits the `furniture` table and the furni text clients download. The first text edit keeps the original, so staff can put it back. Furni that players own or the catalog sells cannot be deleted.
 - Battle Pass: seasons with a free and a premium reward track. Players earn XP from tasks, from each day they log in and from time online. Rewards are credits, duckets, any other currency, badges or furni, and the premium track needs Habbo Club. Staff edit seasons, rewards and tasks in the client. The first start adds an example season.
 
 More features follow.
@@ -69,6 +77,8 @@ Copy `src/bin/Release/plugin/OlympusPlus` into the emulator's `plugins` folder, 
 | `olympus.custombadges.max_bytes` | `20000` | Largest badge image. |
 | `olympus.reception.directory` | (empty) | The client's `images/reception` folder, on the machine that serves it. Uploads stay off until it is set. |
 | `olympus.soundboard.cooldown_seconds` | `5` | Seconds a player waits between soundboard sounds. |
+| `olympus.translation.google.key` | (empty) | Google Cloud Translation API key. Translation stays off until it is set. |
+| `olympus.translation.google.url` | `https://translation.googleapis.com/language/translate/v2` | The translation API address. |
 | `battlepass.xp_per_login` | `50` | XP for each day a player logs in during the season. |
 | `battlepass.xp_per_hour` | `30` | XP for each hour online during the season. |
 | `olympus.badge_leaderboard.rarity.<tier>_max_owners` | rare 50, epic 10, legendary 3, mythical 2 | The most owners a badge can have and still count as that rarity. |
@@ -86,8 +96,24 @@ PlusEMU only knows its own permission keys, so each staff tool uses the closest 
 | Edit the fortune wheel prizes | `fortune_wheel.manage` |
 | Edit Battle Pass seasons, rewards and tasks | `rewardtrack.manage` |
 | Edit the soundboard's sounds | `command.update_configuration` |
+| Open housekeeping, find players and rooms, read the dashboard and log | `moderation.tool` |
+| Ban and unban | `moderation.ban` |
+| Mute | `moderation.mute` |
+| Kick from a room | `moderation.kick_any` |
+| Disconnect | `moderation.disconnect_any` |
+| Trade lock | `moderation.trade_lock_any` |
+| Change a role, reset a password | `housekeeping.roles.manage` |
+| Give credits, duckets or diamonds | `command.give_coins`, `command.give_pixels`, `command.give_diamonds` |
+| Give furni or HC | `command.give` |
+| Hotel alert | `command.ha` |
+| Open, close or transfer a room | `room.owner.any` |
+| Mute or empty a room | `command.roommute`, `command.roomkick` |
+| Delete a room | `room.delete_any` |
+| Badge admin | `command.update_badge_definitions` |
+| Catalog editor | `command.update_catalog` |
+| Furni editor | `command.update_furni` |
 
-While no role has `fortune_wheel.manage` or `rewardtrack.manage`, the plugin gives them on start to every role that has `housekeeping.roles.manage`.
+While no role has `fortune_wheel.manage`, `rewardtrack.manage` or `command.update_badge_definitions`, the plugin gives them on start to every role that has `housekeeping.roles.manage`.
 
 ## Packets
 
