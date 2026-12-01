@@ -197,7 +197,9 @@ public sealed class BuildersToolRoomStyleEvent(FurniStyleStore store) : IPacketE
         }
 
         var existing = store.InRoom(room);
+        // The hidden walk tiles take no style.
         var merged = room.GetRoomItemHandler().GetFloor
+            .Where(item => !WalkTileService.IsWalkTile(item))
             .Select(item => existing.GetValueOrDefault(item.Id, FurniStyle.DefaultFor(item.Id)).With(patch, parts))
             .ToList();
 

@@ -42,5 +42,7 @@ public sealed class OlympusPlusDefinition : IPluginDefinition
         services.AddSingleton<Catalog.CatalogAdminService>();
         services.AddSingleton<Catalog.FurniEditorService>();
         services.AddSingleton<Badges.BadgeAdminService>();
+        services.AddSingleton<Rooms.WalkTileService>();
+        services.AddSingleton<Credits.CreditsCheck>();
     }
 }

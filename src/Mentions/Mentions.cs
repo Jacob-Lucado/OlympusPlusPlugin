@@ -95,14 +95,32 @@ public sealed class MentionService(IDatabase database, IGameClientManager client
     {
         using var connection = database.Connection();
 
-        return connection.Query<Mention>(
+        return connection.Query<MentionRow>(
             """
             SELECT m.id AS Id, m.sender_user_id AS SenderId, m.sender_username AS SenderName, COALESCE(u.look, '') AS SenderFigure, m.room_id AS RoomId,
                 m.room_name AS RoomName, m.message AS Message, m.mention_type AS Type, m.timestamp AS Timestamp, m.read = 1 AS `Read`
             FROM olympus_mentions m LEFT JOIN users u ON u.id = m.sender_user_id
             WHERE m.target_user_id = @userId ORDER BY m.id DESC LIMIT @limit
             """,
-            new { userId, limit = Math.Clamp(Setting("mentions.store.limit", 50), 1, 200) }).ToList();
+            new { userId, limit = Math.Clamp(Setting("mentions.store.limit", 50), 1, 200) })
+            .Select(row => new Mention(row.Id, row.SenderId, row.SenderName, row.SenderFigure, (uint)Math.Max(0, row.RoomId), row.RoomName, row.Message, row.Type,
+                row.Timestamp, row.Read))
+            .ToList();
+    }
+
+    // Dapper maps a record only when every column type matches its constructor exactly, so rows are read into properties first.
+    private sealed class MentionRow
+    {
+        public int Id { get; init; }
+        public int SenderId { get; init; }
+        public string SenderName { get; init; } = "";
+        public string SenderFigure { get; init; } = "";
+        public int RoomId { get; init; }
+        public string RoomName { get; init; } = "";
+        public string Message { get; init; } = "";
+        public int Type { get; init; }
+        public int Timestamp { get; init; }
+        public bool Read { get; init; }
     }
 
     /// <summary>Mode 0 marks every mention read, mode 1 only the one given.</summary>
