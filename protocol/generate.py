@@ -15,7 +15,8 @@ def short(name):
 def block(title, doc, entries):
     lines = [f'/// <summary>{doc}</summary>', f'public static class {title}', '{']
     for e in entries:
-        lines.append(f"    /// <summary>{e['name']} (Arcturus {e['arcturusId']}).</summary>")
+        origin = f"Arcturus {e['arcturusId']}" if e.get('arcturusId') is not None else 'OlympusPlus only'
+        lines.append(f"    /// <summary>{e['name']} ({origin}).</summary>")
         lines.append(f"    public const uint {short(e['name'])} = {e['id']};")
     lines.append('}')
     return lines

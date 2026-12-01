@@ -32,6 +32,9 @@ It needs a PlusEMU build with plugin packets (`[PacketId]`, the 12000-12999 rang
 - Catalog editor: pages and offers saved straight into PlusEMU's catalog tables. Every change goes live at once, reloads the catalog for everyone and is written to `catalog_admin_log`. PlusEMU has no drafts, so undo and SQL import or export are off.
 - Furni editor: edits the `furniture` table and the furni text clients download. The first text edit keeps the original, so staff can put it back. Furni that players own or the catalog sells cannot be deleted.
 - Battle Pass: seasons with a free and a premium reward track. Players earn XP from tasks, from each day they log in and from time online. Rewards are credits, duckets, any other currency, badges or furni, and the premium track needs Habbo Club. Staff edit seasons, rewards and tasks in the client. The first start adds an example season.
+- Builders Tool avatar height: builders set the height avatars walk at on one tile or the whole room. Each tile is a hidden walk magic tile.
+- Credits check: at login the client proves the Olympus UI credits are unchanged. A client that answers wrong is disconnected.
+- Guest visits: players the website made with **Enter as a guest** get a countdown in the hotel and are held back from what only members can do, such as making rooms, trading, the catalog and friends. Each held-back action, and good moments like an earned badge, shows a card asking them to save their progress with a free account. Warnings come when 60, 30, 15, 5 and 1 minutes are left, and the guest is sent out when the visit ends. The website keeps the visits in `website_guest_accounts` and deletes the player afterwards.
 
 More features follow.
 

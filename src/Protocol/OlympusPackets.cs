@@ -412,4 +412,8 @@ public static class Outgoing
     public const uint CatalogStudioDocumentResult = 12566;
     /// <summary>RoomUnitCustomizationEvent (Arcturus 3920).</summary>
     public const uint RoomUnitCustomization = 12567;
+    /// <summary>GuestStatusEvent (OlympusPlus only).</summary>
+    public const uint GuestStatus = 12568;
+    /// <summary>GuestPromptEvent (OlympusPlus only).</summary>
+    public const uint GuestPrompt = 12569;
 }

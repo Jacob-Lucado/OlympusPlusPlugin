@@ -1007,6 +1007,16 @@
       "name": "RoomUnitCustomizationEvent",
       "id": 12567,
       "arcturusId": 3920
+    },
+    {
+      "name": "GuestStatusEvent",
+      "id": 12568,
+      "arcturusId": null
+    },
+    {
+      "name": "GuestPromptEvent",
+      "id": 12569,
+      "arcturusId": null
     }
   ]
 }
